@@ -1,0 +1,100 @@
+default_path: .
+#C:\transferencia\2026\PostEdTrad\EP-arxius-paper
+
+# Configuració de Filtres
+Filters:
+  default:
+    class: "TikalFilter"
+    module: "filters.tikal_filter"
+  .xml:
+    class: "EPWebFilter"
+    module: "filters.epweb_filter"
+    tag: "trad"
+  .txt:
+    class: "EPpaperFilter"
+    module: "filters.eppaper_filter"
+
+# Altres configuracions existents...
+Languages:
+  sourceLanguage: "es"
+  targetLanguage: "ca"
+
+Size:
+    height: 10
+    heightInfoLower: 5
+    wideInfoTerm: 15
+    width: 80
+Behaviour:
+    allowEditSL: False
+    show_simple_tags: True
+    hide_non_translatable: True
+    non_translatable_rules:
+        - "^\\s*$"                   # Línies buides o només espais
+        - "^[\\d\\s.,-]+$"            # Només xifres i puntuació (ex: 2026, 1.200)
+        - "^<[^>]+>$"                # Només un tag HTML/XML (ex: </trad>)
+        - "^https?://\\S+$"          # Només una URL
+        - "^[\\w.-]+@[\\w.-]+\\.\\w+$" # Només un Email
+        - "^[&][a-z]+;$"             # Només una entitat (ex: &nbsp;)
+    outfilesuffix: -ca 
+
+Font:
+    font: courier 12
+    fontInfo: courier 10
+    
+    
+Segmentation:
+    segment: True
+    srxfile: segmentEP.srx
+    srxlang: Spanish
+    
+MTUOC-MT:
+    IP: 213.73.43.8
+    port: 8003
+    translate: True
+    pretranslate: True
+    srcLang: spa
+    tgtLang: cat
+    
+QualityEstimation:
+    type: cosineQE
+    #cosineQE or COMET or None
+    model: sentence-transformers/LaBSE
+    #model: Unbabel/wmt20-comet-qe-da
+    good: 0.85
+    bad: 0.60
+    
+LanguageTool:
+    use: true
+    language: ca-ES
+        
+Definition:
+    symbols: "! @ # $ % ^ & ( ) _ { } [ ] ' ? ¿ ! ¡ < >"
+    punctuation: ", : ; ."
+    nameuserdef1: mathematical
+    userdef1: "+ - * / =" 
+    nameuserdef2: None
+    userdef2: None
+    nameuserdef3: None
+    userdef3: None
+
+SubwordsSplits:
+    minsplits_src_medium: 3
+    minsplits_tgt_medium: 3
+    minsplits_src_severe: 4
+    minsplits_tgt_severe: 4
+
+    color_splits_src_medium: yellow
+    color_splits_tgt_medium: yellow
+    color_splits_src_severe: orange
+    color_splits_tgt_severe: orange
+    
+LengthRatio:
+    maxL1L2: 1.2
+    maxL2L1: 1.2
+    color: orange
+    
+ColorCodes:
+    white: white
+    green: palegreen
+    orange: orange
+    red: lightcoral
